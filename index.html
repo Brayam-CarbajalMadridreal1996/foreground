@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForeGround: Desarrollo Web, Apps y Software en Código Puro | Honduras & LATAM</title>
+    <link rel="stylesheet" href="/ForeGround/estilos.css">
+    <link rel="icon" type="image/x-icon" href="/asset/logos/logo (1).png">
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importación de nuevas fuentes: Playfair Display para títulos, Quicksand para cuerpo, VT323 para efectos -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet">
+ 
+</head>
+
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div id="cajaMensaje" class="text-white">
+        <p id="textoMensaje"></p>
+        <button onclick="ocultarCajaMensaje()">OK</button>
+    </div>
+
+    <!-- Nuevo Modal para Artículos de Blog -->
+    <div id="blogModal" class="text-white">
+        <button class="botonCerrarAside" onclick="ocultarBlogModal()">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="modal-content">
+            <img id="blogModalImage" src="/asset/logos/logo (2).jpeg" alt="Imagen del Artículo" class="mb-4">
+            <h2 id="blogModalTitle" class="mb-4"></h2>
+            <p id="blogModalContent"></p>
+            <button class="btn-elegant mt-4 px-8 py-3 text-lg" onclick="ocultarBlogModal()">Cerrar Artículo</button>
+        </div>
+    </div>
+
+
+    <div id="menuDeslizante">
+        <button id="botonCerrarMenu" onclick="cerrarTodosLosPaneles(true)">
+            <!-- Nuevo icono de cierre -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        
+        <div class="encabezado-menu">
+            <!-- Reemplazado h2 por una etiqueta img para el logo, con estilos Tailwind para hacerlo redondo -->
+            <!-- Eliminadas las clases border-2 y border-accent-gold para quitar el borde blanco -->
+            <img src="/asset/logos/logo (1).png" alt="Tu Logo" class="w-24 h-24 rounded-full mx-auto mb-2 shadow-md object-cover">
+            <p>Soluciones Digitales de Moda</p>
+        </div>
+        
+        <ul>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralServicios)">
+                    <span class="icono-menu"></span>
+                    <span>Servicios</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralTienda)">
+                    <span class="icono-menu"></span>
+                    <span>Contratar</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralEquipo)">
+                    <span class="icono-menu"></span>
+                    <span>Mi Equipo</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralNosotros)">
+                    <span class="icono-menu"></span>
+                    <span>Nosotros</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralProyectos)">
+                    <span class="icono-menu"></span>
+                    <span>Portafolio</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralBlog)">
+                    <span class="icono-menu"></span>
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralFAQ)">
+                    <span class="icono-menu"></span>
+                    <span>FAQ</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralTerminos)">
+                    <span class="icono-menu"></span>
+                    <span>Términos y Condiciones</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralPoliticas)">
+                    <span class="icono-menu"></span>
+                    <span>Políticas de Privacidad</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="alternarPanelLateralDesdeNav(panelLateralContacto)">
+                    <span class="icono-menu"></span>
+                    <span>Contacto</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="pie-menu">
+            <p>&copy; 2025 ForeGround</p>
+            <p>Elegancia en cada código.</p>
+        </div>
+    </div>
+    
+    <div id="capaSuperpuestaMenu" class="capa-superpuesta-menu"></div>
+
+    <header id="encabezado" class="fixed inset-x-0 top-4 p-4 z-50 w-11/12 md:w-5/6 lg:w-4/5 mx-auto">
+        <div class="container mx-auto w-full flex flex-row justify-between items-center">
+            <div id="areaLogo" class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center cursor-pointer" onclick="alternarMenuDeslizante()">
+                <img src="/asset/logos/logo (2).jpeg" alt="Logo de ForeGround" class="w-full h-full object-cover rounded-full">
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <img id="botonImagenPerfil" src="/asset/miperfil.jpg" alt="Abrir Perfil" class="w-16 h-16 ml-auto" onclick="alternarPanelLateralDesdeNav(panelLateralPerfil)">
+            </div>
+        </div>
+    </header>
+
+    <section id="seccionPrincipal" class="relative flex items-center justify-center text-center px-4 flex-grow min-h-[25vh] pt-32">
+        <!-- Canvas para la animación de figuras geométricas -->
+        <canvas id="animacionFondo"></canvas>
+
+        <div class="contenido-principal w-full max-w-4xl">
+            <div class="contenedor-texto-principal">
+                <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 font-playfair"> <!-- Reduced mb-6 to mb-4 -->
+                    <span class="text-accent-gold titulo-principal animacion-titulo">ForeGround</span> <br>
+                    <span class="text-secondary-gray text-3xl md:text-4xl subtitulo-1">"Desarrollo en Código Nativo: Honduras & Latinoamérica"</span> <br class="hidden md:block">
+                    <span class="text-accent-gold text-2xl md:text-3xl subtitulo-2">Web, Móvil y Desktop Personalizado </span>
+                </h1>
+            </div>
+            
+            <!-- Controles del lienzo -->
+            <div class="controles-lienzo">
+                <div class="fila-controles">
+                    <button id="btnAumentarFiguras">+ Figuras</button>
+                    <button id="btnReducirFiguras">- Figuras</Cutton>
+                </div>
+                <div class="fila-controles">
+                    <button id="btnAumentarIntensidad">+ Brillo</button>
+                    <button id="btnReducirIntensidad">- Brillo</Cutton>
+                </div>
+                <div class="estadisticas" id="estadisticasLienzo">Figuras: 100 | Brillo: 4</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- La sección de frases clave ha sido movida al panelLateralNosotros -->
+
+    <footer id="piePrincipal" class="p-6 w-11/12 md:w-5/6 lg:w-4/5 mx-auto">
+        <div class="text-sm w-full flex flex-col sm:flex-row sm:justify-between items-center sm:items-start">
+            <p class="mb-2 sm:mb-0">&copy; 2025 ForeGround. Todos los derechos reservados.</p>
+            <p class="text-gray-400 text-center sm:text-right">
+                Innovación y Estilo en Cada Línea de Código.
+                <span class="hidden sm:inline-block mx-2 text-white">|</span> <!-- Separador visible solo en pantallas grandes --> <br>
+                Contacto: <a href="mailto:rodriguezcarbajalbrayamalexis@gmail.com" class="text-accent-gold hover:underline">rodriguezcarbajalbrayamalexis@gmail.com</a>
+                <span class="hidden sm:inline-block mx-2 text-white">|</span> <!-- Separador visible solo en pantallas grandes -->
+                Tel: <a href="tel:+50497304896" class="text-accent-gold hover:underline">+504 97304896</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Contenedor principal de la burbuja flotante -->
+    <div id="contenedor-burbuja-principal" class="contenedor-burbuja-principal">
+        <button id="botonPrincipalFlotante">
+            <!-- Icono de burbuja de chat para el botón principal -->
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 14H6v-2h2v2zm0-3H6V9h2v2zm0-3H6V6h2v2zm6 6h-2v-2h2v2zm0-3h-2V9h2v2zm0-3h-2V6h2v2zm6 6h-2v-2h2v2zm0-3h-2V9h2v2zm0-3h-2V6h2v2z"/>
+            </svg>
+        </button>
+        <div id="enlacesSocialesFlotantes" class="enlaces-sociales-flotantes">
+            <!-- Iconos sociales para la burbuja flotante -->
+            <a href="mailto:rodriguezcarbajalbrayamalexis@gmail.com" target="_blank" aria-label="Email" class="icono-social-flotante">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.003 5.884L10 9.882l-7.997 3.998v-7.996zm19.994 0v7.996L14 9.882l7.997-3.998zM0 6v12h24V6H0zm22 10.117L12 11.118 2 16.117V7.883L12 2.883l10 5.000v8.234z"/>
+                </svg>
+            </a>
+            <a href="https://facebook.com/ForeGroundhn1" target="_blank" aria-label="Facebook" class="icono-social-flotante">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.243-1.333 1.542-1.333h2.458v-4h-3.5c-4 0-5 3.167-5 7.333v2.667z"></path>
+                </svg>
+            </a>
+            <a href="https://instagram.com/carbajalbrayam" target="_blank" aria-label="Instagram" class="icono-social-flotante">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.583-.012-4.85-.07c-3.251-.149-4.771-1.699-4.919-4.919-.058-1.265-.07-1.644-.07-4.85s.012-3.583.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.058 1.644-.07 4.85-.07zm0-2.163c-3.259 0-3.668.014-4.949.072-4.354.2-6.791 2.627-6.983 6.983-.059 1.281-.073 1.69-.073 4.949s.014 3.668.072 4.949c.2 4.354 2.627 6.792 6.983 6.983 1.281.058 1.689.073 4.949.073s3.668-.014 4.949-.072c4.354-.2 6.791-2.627 6.983-6.983.059-1.281.073-1.689.073-4.949s-.014-3.668-.072-4.949c-.2-4.354-2.627-6.791-6.983-6.983-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.44-.645-1.44-1.44s.644-1.44 1.44-1.44 1.44.645 1.44 1.44c0 .795-.644 1.44-1.44 1.44z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/50497304896" target="_blank" aria-label="WhatsApp" class="icono-social-flotante">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.04 2C7.39 2 3.63 5.75 3.63 10.4V15.1L2 22L8.04 20.4L12.04 20.4C16.69 20.4 20.44 16.65 20.44 12C20.44 7.35 16.69 2 12.04 2ZM16.32 14.53C16.14 14.82 15.19 15.22 14.77 15.22C14.35 15.22 14.07 15.14 13.73 15.04C13.43 14.94 11.96 14.3 11.7 14.2C11.45 14.1 11.25 14.01 10.87 14.01C10.5 14.01 10.22 14.1 9.94 14.39C9.66 14.67 8.8 15.5 8.8 16.92C8.8 18.35 9.4 18.94 9.69 19.04C9.97 19.14 11.04 19.39 12.11 18.96C13.56 18.39 14.64 16.48 15.06 15.75C15.48 15.03 15.75 14.82 15.94 14.53C16.14 14.25 16.15 14.15 15.97 13.86C15.79 13.57 15.22 12.98 14.94 12.7C14.67 12.43 14.4 12.35 14.03 12.35C13.67 12.35 13.39 12.43 13.11 12.7C12.83 12.98 12.05 13.99 12.05 14.29C12.05 14.59 12.29 14.84 12.43 14.96C12.57 15.09 12.69 15.19 12.87 15.22C13.06 15.25 16.14 16.64 16.32 16.36C16.51 16.08 16.51 14.82 16.32 14.53Z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <aside id="panelLateralPerfil" class="flex flex-col items-center">
+        <!-- BOTÓN DE CERRAR AÑADIDO PARA MI PERFIL -->
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        <img id="imagenPerfilPanelLateral" src="/asset/miperfil.jpg" alt="Tu Foto de Perfil" class="mb-4">
+        <h3 class="text-2xl font-bold mb-2 text-accent-gold font-playfair">Tu Nombre Completo</h3>
+        <p class="text-md text-secondary-gray mb-4">Diseñador y Desarrollador Digital</p>
+
+        <div class="text-left w-full">
+            <h4 class="text-xl font-semibold mb-2 text-accent-gold font-playfair">Acerca de mi</h4>
+            <p class="text-sm text-secondary-gray mb-4">
+                Soy un desarrollador especializado en soluciones digitales, incluyendo sitios web, aplicaciones web y apps móviles optimizadas para empresas. Con experiencia en diseño enfocado en la conversión, arquitectura técnica e integración de herramientas tecnológicas, me enfoco en construir plataformas funcionales y escalables, adaptadas a las necesidades específicas de cada proyecto. Mi trabajo combina usabilidad, rendimiento técnico y diseño estratégico para crear experiencias digitales que impulsen tus ventas y objetivos comerciales. ¡Transformemos tu visión en una solución digital de alto impacto!
+            </p>
+            <h4 class="text-xl font-semibold mb-2 text-accent-gold font-playfair">Enfocado en:</h4>
+            <ul class="list-disc list-inside text-sm text-secondary-gray mb-4 pl-4">
+                <li>Generación de más clientes potenciales a través de soluciones digitales optimizadas para la conversión.</li>
+                <li>Desarrollo de aplicaciones y sitios web funcionales que reflejen la identidad de tu empresa.</li>
+                <li>Creación de plataformas escalables que crecen con las necesidades de tu compañía.</li>
+                <li>Implementación de soluciones técnicas robustas para operaciones fluidas y seguras.</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mb-2 text-accent-gold font-playfair">Habilidades</h4>
+            <!-- Habilidades con barras de progreso animadas, ahora siempre al 100% -->
+            <div class="contenedor-habilidades">
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">HTML</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">CSS</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">JavaScript</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">React</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">React Native</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">Electron</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+                <div class="item-habilidad">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-text-dark">SQL</span>
+                        <span class="text-secondary-gray text-sm">100%</span>
+                    </div>
+                    <div class="barra-habilidad-fondo">
+                        <div class="barra-habilidad-relleno"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-semibold mb-2 text-accent-gold font-playfair">Experiencia</h4>
+            <p class="text-sm text-secondary-gray mb-2">
+                <strong>Especialista Digital Senior</strong> - Agencia Creativa (2022 - Actual)
+                <br>Liderando proyectos de diseño y desarrollo de alto impacto.
+            </p>
+            <p class="text-sm text-secondary-gray">
+                <strong>Diseñador Desarrollador</strong> - Estudio Innovador (2020 - 2022)
+                <br>Contribuyendo a la creación de plataformas digitales vanguardistas.
+            </p>
+        </div>
+        
+        <!-- Contenedor del botón sticky para Mi Perfil -->
+        <div class="sticky-bottom-button-wrapper">
+            <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Mi Perfil</button>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA NOSOTROS (Anteriormente Frases Clave) -->
+    <aside id="panelLateralNosotros" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Nuestra Filosofía Digital
+            </h2>
+            
+            <div class="nosotros-container">
+                <div class="contenido-frases">
+                    <ul>
+                        <!-- Frases para Páginas Web -->
+                        <li>Diseña tu presencia online con un sitio web que cautive a tus clientes.</li>
+                        <li>Da el primer paso hacia el éxito en línea con un sitio web bien diseñado.</li>
+                        <li>Capta la atención de tu audiencia con interfaces web enfocadas en conversiones.</li>
+
+                        <!-- Frases para Aplicaciones Web -->
+                        <li>Haz que cada línea de código cuente: crea aplicaciones web que impulsen tu negocio.</li>
+                        <li>Impulsa tu negocio con arquitecturas web optimizadas para SEO y fáciles de usar.</li>
+                        <li>Un sistema bien desarrollado es la base de tu marca: hazlo imparable.</li>
+
+                        <!-- Frases para Aplicaciones Móviles -->
+                        <li>Potencia tu negocio con aplicaciones móviles diseñadas para tus clientes.</li>
+                        <li>Llega a cualquier dispositivo con aplicaciones multiplataforma adaptables y responsivas.</li>
+                        <li>Consigue cada interacción en una experiencia fluida con interfaces intuitivas.</li>
+
+                        <!-- Frases para Aplicaciones de Escritorio -->
+                        <li>Optimiza tus operaciones con aplicaciones de escritorio robustas y seguras.</li>
+                        <li>Automatiza tareas y mejora la productividad con software a medida para tu PC.</li>
+                        <li>Ofrece una experiencia de usuario superior con aplicaciones nativas de alto rendimiento.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Nosotros -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Nosotros</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ASIDE PARA SERVICIOS -->
+    <aside id="panelLateralServicios" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Nuestros Servicios
+            </h2>
+            
+            <div class="servicios-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Service Card 1: Web Pages -->
+                    <div class="card-elegant tarjeta-servicio p-6 rounded-xl">
+                        <div class="icono-servicio">
+                            <svg class="w-10 h-10 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Páginas Web</h3>
+                        <p class="text-secondary-gray text-center">
+                            Creamos sitios web personalizados optimizados para tu negocio, desde landing pages hasta complejos portales. Diseños elegantes que reflejan la esencia de tu marca y mejoran la experiencia del usuario.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 2: Web Applications -->
+                    <div class="card-elegant tarjeta-servicio p-6 rounded-xl">
+                        <div class="icono-servicio">
+                            <svg class="w-10 h-10 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h4l-1-1v-3.25m3.25 0v3.25l-1 1h4l-1-1v-3.25m-7.5 0h7.5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Aplicaciones Web</h3>
+                        <p class="text-secondary-gray text-center">
+                            Desarrollamos aplicaciones web a medida para tu negocio, optimizando procesos y mejorando la eficiencia. Soluciones escalables con arquitecturas modernas que impulsan tu crecimiento digital.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 3: Mobile Applications -->
+                    <div class="card-elegant tarjeta-servicio p-6 rounded-xl">
+                        <div class="icono-servicio">
+                            <svg class="w-10 h-10 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Aplicaciones Móviles</h3>
+                        <p class="text-secondary-gray text-center">
+                            Desarrollamos potentes aplicaciones móviles para hacer realidad tus ideas, disponibles en iOS y Android. Experiencias fluidas e interfaces intuitivas que conectan con tus clientes.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 4: Desktop Applications -->
+                    <div class="card-elegant tarjeta-servicio p-6 rounded-xl">
+                        <div class="icono-servicio">
+                            <svg class="w-10 h-10 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h4l-1-1v-3.25m3.25 0v3.25l-1 1h4l-1-1v-3.25m-7.5 0h7.5"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5v14"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Aplicaciones de Escritorio</h3>
+                        <p class="text-secondary-gray text-center">
+                            Creamos software robusto y eficiente para sistemas operativos de escritorio, adaptado a tus necesidades específicas. Soluciones que mejoran la productividad y optimizan tus operaciones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Servicios -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Servicios</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ASIDE PARA TIENDA ONLINE -->
+    <aside id="panelLateralTienda" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Tienda Online - Nuestros Servicios
+            </h2>
+            
+            <div class="tienda-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Producto 1: Paquete Básico Web -->
+                    <div class="card-elegant p-6 rounded-xl text-center">
+                        <img src="/asset/logos/landing eco.jpeg" alt="" class="imagen-producto mx-auto">
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Landing Page</h3>
+                        <p class="text-secondary-gray mb-4">
+                           Diseño y desarrollo de página de aterrizaje, ideal para pequeños negocios 
+                           y portfolios.
+                        </p>
+                        <p class="text-2xl font-bold text-text-dark mb-4">$300</p>
+                        <a href="https://www.paypal.com/ncp/payment/ZRUW6824WCCPL" class="btn-elegant w-full">Contratar</a>
+                    </div>
+
+                    <!-- Producto 2: Paquete Web Avanzado -->
+                    <div class="card-elegant p-6 rounded-xl text-center">
+                        <img src="/asset/logos/landin pro.jpeg" alt="" class="imagen-producto mx-auto">
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Web Profesional</h3>
+                        <p class="text-secondary-gray mb-4">
+                          Desarrollo de página de sitio web profesional para tiendas, agendas o reservaciones
+                        </p>
+                        <p class="text-2xl font-bold text-text-dark mb-4">$500</p>
+                        <a href="https://www.paypal.com/ncp/payment/WPAYHG2ULPZNS" class="btn-elegant w-full">Contratar</a>
+                    </div>
+
+                    <!-- Producto 5: Mantenimiento Web Anual -->
+                    <div class="card-elegant p-6 rounded-xl text-center">
+                        <img src="/asset/logos/app web.jpeg" alt="" class="imagen-producto mx-auto">
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Aplicacion web</h3>
+                        <p class="text-secondary-gray mb-4">
+                          Desarrollo de software web personalizado para necesidades empresariales 
+                          específicas con tecnología moderna.
+                        </p>
+                        <p class="text-2xl font-bold text-text-dark mb-4">$500</p>
+                        <a href="https://www.paypal.com/ncp/payment/ND82JWX2YRY4L" class="btn-elegant w-full">Contratar</a>
+                    </div>
+
+                    <!-- Producto 6: Desarrollo de E-commerce -->
+                    <div class="card-elegant p-6 rounded-xl text-center">
+                        <img src="/asset/logos/APP (2).jpeg" alt="" class="imagen-producto mx-auto">
+                        <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Aplicacion Movil</h3>
+                        <p class="text-secondary-gray mb-4">
+                           Plataforma avanzada de comercio electrónico o sistema de reservas con
+                            personalización completa y alta escalabilidad.
+                        </p>
+                        <p class="text-2xl font-bold text-text-dark mb-4">Desde $1,200</p>
+                        <a href="https://www.paypal.com/ncp/payment/ZM2TZQK6KT73U" class="btn-elegant w-full">Contratar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Tienda -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Tienda</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA MI EQUIPO -->
+    <aside id="panelLateralEquipo" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Conoce a Nuestro Equipo
+            </h2>
+            
+            <div class="equipo-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-8">
+                    <!-- Miembro 1 -->
+                    <div class="tarjeta-miembro-equipo">
+                        <img src="/asset/yo-blog.jpg" alt="" class="imagen-miembro-equipo">
+                        <h3>Brayam Carbaja</h3>
+                        <p>Desarrollador Full-Stack.</p>
+                        <p class="text-sm text-secondary-gray">Lidera la visión estratégica y el desarrollo del negocio.</p>
+                    </div>
+
+                    <!-- Miembro 2 -->
+                    <div class="tarjeta-miembro-equipo">
+                        <img src="/asset/carlos.jpeg" alt="" class="imagen-miembro-equipo">
+                        <h3>Carlos Salgado</h3>
+                        <p>Diseñador UX/UI Principal</p>
+                        <p class="text-sm text-secondary-gray">Especialista en crear interfaces intuitivas y estéticas.</p>
+                    </div>
+
+                    <!-- Miembro 3 -->
+                    <div class="tarjeta-miembro-equipo">
+                        <img src="/asset/gabi.jpeg" alt="" class="imagen-miembro-equipo">
+                        <h3>Gabriela Tejeda</h3>
+                        <p>Marketing</p>
+                        <p class="text-sm text-secondary-gray">Experta en campañas de publicidad</p>
+                    </div>
+
+                    <!-- Miembro 4 -->
+                    <div class="tarjeta-miembro-equipo">
+                        <img src="/asset/cara qlo.jpeg" alt="" class="imagen-miembro-equipo">
+                        <h3>Daniela Rodriguez</h3>
+                        <p>Lic. Contaduria</p>
+                        <p class="text-sm text-secondary-gray">Experta en finanzas y auditoría.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Mi Equipo -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Equipo</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA BLOG -->
+    <aside id="panelLateralBlog" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Nuestro Blog
+            </h2>
+            
+            <div class="blog-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Entrada de Blog: Mi Perfil -->
+                    <div class="entrada-blog" 
+                        data-title="Mi Trayectoria en el Desarrollo Digital" 
+                        data-image-src="/asset/yo-blog.jpg"
+                        data-full-content="Como desarrollador digital, he navegado por un viaje apasionante que combina la creatividad del diseño con la lógica de la programación. Mi enfoque siempre ha sido construir soluciones que no solo funcionen a la perfección, sino que también cautiven a los usuarios con su estética y usabilidad. Desde mis inicios, me he dedicado a aprender y aplicar las últimas tecnologías para transformar ideas en realidades digitales impactantes.">
+                        <img src="/asset/yo-blog.jpg" alt="">
+                        <h3 class="font-playfair">Mi Trayectoria en el Desarrollo Digital</h3>
+                    </div>
+
+                    <!-- Entrada de Blog: Sitios Web -->
+                    <div class="entrada-blog" 
+                        data-title="El Poder de un Sitio Web Profesional" 
+                        data-image-src="/asset/logos/tienda pro.jpeg"
+                        data-full-content="En la era digital actual, un sitio web es la carta de presentación de cualquier negocio o marca. Va más allá de ser una simple presencia online; es una herramienta estratégica que te permite conectar con tu audiencia, mostrar tus productos y servicios, y generar confianza. Un diseño profesional y una experiencia de usuario fluida son claves para convertir visitantes en clientes fieles y establecer tu autoridad en el mercado.">
+                        <img src="/asset/logos/tienda pro.jpeg" alt="">
+                        <h3 class="font-playfair">El Poder de un Sitio Web Profesional</h3>
+                    </div>
+
+                    <!-- Entrada de Blog: Aplicaciones Web -->
+                    <div class="entrada-blog" 
+                        data-title="Transformando Negocios con Aplicaciones Web" 
+                        data-image-src="/asset/logos/app web.jpeg"
+                        data-full-content="Las aplicaciones web son la columna vertebral de la eficiencia moderna. Desde sistemas de gestión de clientes (CRM) hasta plataformas de comercio electrónico personalizadas, estas soluciones basadas en navegador permiten automatizar procesos, mejorar la colaboración y acceder a la información desde cualquier lugar y dispositivo. La adaptabilidad y escalabilidad de las aplicaciones web las convierten en una inversión inteligente para el crecimiento y la optimización de tu negocio.">
+                        <img src="/asset/logos/app web.jpeg" alt="">
+                        <h3 class="font-playfair">Transformando Negocios con Aplicaciones Web</h3>
+                    </div>
+
+                    <!-- Entrada de Blog: Aplicaciones Móviles -->
+                    <div class="entrada-blog" 
+                        data-title="El Mundo en tus Manos: El Impacto de las Apps Móviles" 
+                        data-image-src="/asset/logos/APP (2).jpeg"
+                        data-full-content="En un mundo cada vez más conectado, las aplicaciones móviles son esenciales para interactuar con tu audiencia de manera directa y personal. Ya sea para ofrecer servicios, entretenimiento o herramientas de productividad, una app móvil bien diseñada te permite estar siempre presente en el dispositivo de tus usuarios. Creamos experiencias intuitivas y de alto rendimiento que generan compromiso y lealtad a la marca, adaptadas a iOS y Android.">
+                        <img src="/asset/logos/APP (2).jpeg" alt="">
+                        <h3 class="font-playfair">El Mundo en tus Manos: El Impacto de las Apps Móviles</h3>
+                    </div>
+
+                    <!-- Entrada de Blog: Aplicaciones de Escritorio -->
+                    <div class="entrada-blog" 
+                        data-title="Potenciando la Productividad con Software de Escritorio" 
+                        data-image-src="/asset/logos/a-desktop-application-interface-for-acco_v-nO9QnORmyuzOIW56LANg_mwz-pR7pS3-uWqRK7AYRdA.jpeg"
+                        data-full-content="Aunque el mundo se mueve hacia la nube, las aplicaciones de escritorio siguen siendo fundamentales para tareas que requieren alto rendimiento, seguridad de datos local o funcionalidades especializadas. Desde herramientas de diseño gráfico hasta software de contabilidad complejo, las aplicaciones de escritorio ofrecen estabilidad, velocidad y un control preciso sobre los recursos del sistema, lo que las convierte en la elección ideal para operaciones críticas y flujos de trabajo intensivos.">
+                        <img src="/asset/logos/a-desktop-application-interface-for-acco_v-nO9QnORmyuzOIW56LANg_mwz-pR7pS3-uWqRK7AYRdA.jpeg" alt="">
+                        <h3 class="font-playfair">Potenciando la Productividad con Software de Escritorio</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Blog -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Blog</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA FAQ -->
+    <aside id="panelLateralFAQ" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Preguntas Frecuentes (FAQ)
+            </h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Qué tipo de servicios ofrecen?</summary>
+                        <p class="mt-2 text-secondary-gray">Ofrecemos diseño y desarrollo de sitios web, aplicaciones web, aplicaciones móviles y aplicaciones de escritorio. También brindamos consultoría digital y mantenimiento.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Cuánto tiempo toma desarrollar un sitio web?</summary>
+                        <p class="mt-2 text-secondary-gray">El tiempo de desarrollo varía según la complejidad del proyecto. Un sitio web básico puede tomar de 2 a 4 semanas, mientras que proyectos más grandes pueden extenderse por varios meses. Te daremos un estimado detallado en la fase de planificación.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Ofrecen soporte post-lanzamiento?</summary>
+                        <p class="mt-2 text-secondary-gray">Sí, ofrecemos planes de mantenimiento y soporte técnico para asegurar que tu solución digital funcione sin problemas. Esto incluye actualizaciones, seguridad y optimización de rendimiento.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Cómo puedo solicitar una cotización?</summary>
+                        <p class="mt-2 text-secondary-gray">Puedes solicitar una cotización a través de nuestra sección de Contacto, llenando el formulario o enviándonos un correo electrónico. Nos pondremos en contacto contigo para una consulta inicial.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>¿Trabajan con clientes internacionales?</summary>
+                        <p class="mt-2 text-secondary-gray">Sí, trabajamos con clientes de todo el mundo. La comunicación se realiza de forma remota y utilizamos herramientas de colaboración para garantizar una experiencia fluida.</p>
+                    </details>
+                </div>
+            </div>
+            <!-- Botón de cierre para FAQ -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar FAQ</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA POLÍTICAS DE PRIVACIDAD -->
+    <aside id="panelLateralPoliticas" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Políticas de Privacidad
+            </h2>
+            <div class="politicas-container">
+                <p class="mb-4 text-secondary-gray">
+                    En ForeGround, la privacidad de nuestros usuarios es de suma importancia. Esta política de privacidad describe cómo recopilamos, utilizamos y protegemos la información personal que nos proporcionas al usar nuestro sitio web y servicios.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Información que Recopilamos</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Recopilamos información que nos proporcionas directamente, como tu nombre, dirección de correo electrónico, número de teléfono y detalles de la empresa cuando te registras para nuestros servicios, solicitas una cotización o te comunicas con nosotros. También podemos recopilar información automáticamente a través de cookies y tecnologías similares, como tu dirección IP, tipo de navegador, páginas visitadas y tiempo de visita.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Uso de la Información</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Utilizamos la información recopilada para:
+                    <ul class="list-disc list-inside text-sm text-secondary-gray mb-4">
+                        <li>Proveer y mantener nuestros servicios.</li>
+                        <li>Mejorar tu experiencia en nuestro sitio web.</li>
+                        <li>Responder a tus consultas y solicitudes.</li>
+                        <li>Enviar comunicaciones de marketing (con tu consentimiento).</li>
+                        <li>Cumplir con nuestras obligaciones legales.</li>
+                    </ul>
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Protección de Datos</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Implementamos medidas de seguridad técnicas y organizativas adecuadas para proteger tu información personal contra el acceso no autorizado, la divulgación, alteración o destrucción. Acceso limitado a la información personal solo a empleados y contratistas que necesitan conocer esa información para operar, desarrollar o mejorar nuestros servicios.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">Tus Derechos</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Tienes derecho a acceder, corregir, eliminar o restringir el procesamiento de tu información personal. Para ejercer estos derechos, por favor contáctanos a través de la información proporcionada en la sección de Contacto.
+                </p>
+                <p class="mb-4 text-secondary-gray">
+                    Nos reservamos el derecho de actualizar esta política de privacidad en cualquier momento. Cualquier cambio será publicado en esta página.
+                </p>
+            </div>
+            <!-- Botón de cierre para Políticas de Privacidad -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Políticas</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA TÉRMINOS Y CONDICIONES -->
+    <aside id="panelLateralTerminos" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Términos y Condiciones
+            </h2>
+            <div class="terminos-container">
+                <p class="mb-4 text-secondary-gray">
+                    Bienvenido a ForeGround. Al acceder y utilizar nuestro sitio web y servicios, aceptas cumplir y estar sujeto a los siguientes términos y condiciones de uso. Por favor, revísalos cuidadosamente.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">1. Servicios</h3>
+                <p class="mb-4 text-secondary-gray">
+                    ForeGround proporciona servicios de diseño y desarrollo digital, incluyendo sitios web, aplicaciones web, aplicaciones móviles y aplicaciones de escritorio, así como consultoría y mantenimiento. La descripción detallada de cada servicio se encuentra en la sección "Servicios" de nuestro sitio web.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">2. Uso del Sitio Web</h3>
+                <p class="mb-4 text-secondary-gray">
+                    El contenido de este sitio web es para tu información general y uso exclusivo. Está sujeto a cambios sin previo aviso. No garantizamos la exactitud, actualidad, rendimiento, integridad o idoneidad de la información y materiales encontrados u ofrecidos en este sitio web para ningún propósito particular. Reconoces que dicha información y materiales pueden contener inexactitudes o errores y excluimos expresamente la responsabilidad por tales inexactitudes o errores en la máxima medida permitida por la ley.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">3. Propiedad Intelectual</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Este sitio web contiene material que es de nuestra propiedad o está licenciado para nosotros. Este material incluye, pero no se limita a, el diseño, la maquetación, el aspecto, la apariencia y los gráficos. La reproducción está prohibida salvo de conformidad con el aviso de derechos de autor, que forma parte de estos términos y condiciones.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">4. Limitación de Responsabilidad</h3>
+                <p class="mb-4 text-secondary-gray">
+                    En ningún caso ForeGround será responsable de ningún daño directo, indirecto, incidental, especial, consecuencial o ejemplar, incluyendo, pero no limitado a, daños por pérdida de ganancias, buena voluntad, uso, datos u otras pérdidas intangibles (incluso si ForeGround ha sido advertido de la posibilidad de tales daños), resultantes de: (i) el uso o la imposibilidad de usar el servicio; (iii) el costo de adquisición de bienes y servicios sustitutos resultantes de cualquier bien, dato, información o servicios comprados u obtenidos o mensajes recibidos o transacciones realizadas a través o desde el servicio; (iv) acceso no autorizado o alteración de tus transmisiones o datos; (v) declaraciones o conducta de cualquier tercero en el servicio; o (v) cualquier otro asunto relacionado con el servicio.
+                </p>
+                <h3 class="text-xl font-semibold mb-3 font-playfair text-accent-gold text-center">5. Enlaces a Otros Sitios Web</h3>
+                <p class="mb-4 text-secondary-gray">
+                    Nuestro sitio web puede contener enlaces a otros sitios web de interés. Sin embargo, una vez que hayas utilizado estos enlaces para salir de nuestro sitio, debes tener en cuenta que no tenemos ningún control sobre ese otro sitio web. Por lo tanto, no podemos ser responsables de la protección y privacidad de cualquier información que proporciones mientras visitas dichos sitios y dichos sitios no se rigen por esta declaración de privacidad. Debes tener precaución y consultar la declaración de privacidad aplicable al sitio web en cuestión.
+                </p>
+                <p class="mb-4 text-secondary-gray">
+                    Nos reservamos el derecho de actualizar esta política de privacidad en cualquier momento. La versión más reciente de los términos y condiciones reemplazará todas las versiones anteriores.
+                </p>
+            </div>
+            <!-- Botón de cierre para Términos y Condiciones -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Términos</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- NUEVO ASIDE PARA CONTACTO -->
+    <aside id="panelLateralContacto" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Contáctanos
+            </h2>
+            <div class="contacto-container">
+                <p class="mb-6 text-center text-secondary-gray">
+                    ¿Tienes alguna pregunta o quieres iniciar un proyecto? ¡Envíanos un mensaje!
+                </p>
+                <form class="formulario-contacto p-6 bg-white rounded-lg shadow-md border border-subtle">
+                    <div class="mb-4">
+                        <label for="nombre" class="block text-text-dark text-sm font-bold mb-2">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="Tu Nombre" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-text-dark text-sm font-bold mb-2">Email:</label>
+                        <input type="email" id="email" name="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="tu.email@example.com" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="mensaje" class="block text-text-dark text-sm font-bold mb-2">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" rows="5" placeholder="Tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-elegant w-full">Enviar Mensaje</button>
+                </form>
+
+                <!-- NEW: Social Media Icons in Contact Section -->
+                <div class="contact-social-icons">
+                    <a href="mailto:rodriguezcarbajalbrayamalexis@gmail.com" target="_blank" aria-label="Email" class="icono-social-flotante">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.003 5.884L10 9.882l-7.997 3.998v-7.996zm19.994 0v7.996L14 9.882l7.997-3.998zM0 6v12h24V6H0zm22 10.117L12 11.118 2 16.117V7.883L12 2.883l10 5.000v8.234z"/>
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/ForeGroundhn1" target="_blank" aria-label="Facebook" class="icono-social-flotante">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.243-1.333 1.542-1.333h2.458v-4h-3.5c-4 0-5 3.167-5 7.333v2.667z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/carbajalbrayam" target="_blank" aria-label="Instagram" class="icono-social-flotante">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.583-.012-4.85-.07c-3.251-.149-4.771-1.699-4.919-4.919-.058-1.265-.07-1.644-.07-4.85s.012-3.583.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.058 1.644-.07 4.85-.07zm0-2.163c-3.259 0-3.668.014-4.949.072-4.354.2-6.791 2.627-6.983 6.983-.059 1.281-.073 1.69-.073 4.949s.014 3.668.072 4.949c.2 4.354 2.627 6.792 6.983 6.983 1.281.058 1.689.073 4.949.073s3.668-.014 4.949-.072c4.354-.2 6.791-2.627 6.983-6.983.059-1.281.073-1.689.073-4.949s-.014-3.668-.072-4.949c-.2-4.354-2.627-6.791-6.983-6.983-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.44-.645-1.44-1.44s.644-1.44 1.44-1.44 1.44.645 1.44 1.44c0 .795-.644 1.44-1.44 1.44z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/50497304896" target="_blank" aria-label="WhatsApp" class="icono-social-flotante">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.04 2C7.39 2 3.63 5.75 3.63 10.4V15.1L2 22L8.04 20.4L12.04 20.4C16.69 20.4 20.44 16.65 20.44 12C20.44 7.35 16.69 2 12.04 2ZM16.32 14.53C16.14 14.82 15.19 15.22 14.77 15.22C14.35 15.22 14.07 15.14 13.73 15.04C13.43 14.94 11.96 14.3 11.7 14.2C11.45 14.1 11.25 14.01 10.87 14.01C10.5 14.01 10.22 14.1 9.94 14.39C9.66 14.67 8.8 15.5 8.8 16.92C8.8 18.35 9.4 18.94 9.69 19.04C9.97 19.14 11.04 19.39 12.11 18.96C13.56 18.39 14.64 16.48 15.06 15.75C15.48 15.03 15.75 14.82 15.94 14.53C16.14 14.25 16.15 14.15 15.97 13.86C15.79 13.57 15.22 12.98 14.94 12.7C14.67 12.43 14.4 12.35 14.03 12.35C13.67 12.35 13.39 12.43 13.11 12.7C12.83 12.98 12.05 13.99 12.05 14.29C12.05 14.59 12.29 14.84 12.43 14.96C12.57 15.09 12.69 15.19 12.87 15.22C13.06 15.25 16.14 16.64 16.32 16.36C16.51 16.08 16.51 14.82 16.32 14.53Z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <aside id="panelLateralProyectos" class="flex flex-col">
+        <button class="botonCerrarAside" onclick="cerrarTodosLosPaneles(false)">&times;</button>
+        
+        <div class="w-full">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center font-playfair text-accent-gold">
+                Nuestros Proyectos
+            </h2>
+            
+            <div class="proyectos-container">
+                <!-- Sección de Portafolio -->
+                <h3 class="text-2xl font-bold mb-6 text-center text-text-dark">Portafolio</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                
+
+                    <!-- Ejemplo -->
+                    <div class="card-elegant p-6 rounded-xl text-center">
+                        <img src="https://placehold.co/400x400/B8860B/F8F8F8?text=Proximamanete" alt="" class="imagen-proyecto mx-auto">
+                        <h4 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Proximamanete</h4>
+                        <p class="text-secondary-gray mb-4">Proximamanete</p>
+                    </div>
+                </div>
+
+                <!-- Sección de En Proceso -->
+                <h3 class="text-2xl font-bold mb-6 text-center text-text-dark">En Proceso</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- TWC-->
+                    <a href="https://thewordclubhn.com/" class="card-elegant p-6 rounded-xl text-center" target="_blank">
+                        <img src="/asset/logos_proyectos/TWC.png" alt="" class="imagen-proyecto mx-auto">
+                        <h4 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">TWC</h4>
+                        <p class="text-secondary-gray mb-4">Plataforma de Aprendizaje.</p>
+                    </a>
+
+                    <!-- MallOnline-->
+                    <a href="http://mallonline.com" class="card-elegant p-6 rounded-xl text-center" target="_blank">
+                        <img src="/asset/logos_proyectos/MallOnline.png" alt="" class="imagen-proyecto mx-auto">
+                        <h4 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Mall Online</h4>
+                        <p class="text-secondary-gray mb-4">Plataforma de Mercado.</p>
+                    </a>
+
+                         <!-- InvestigaPro-->
+                    <a class="card-elegant p-6 rounded-xl text-center">
+                        <img src="/asset/logos_proyectos/Diseño sin título.png" alt="" class="imagen-proyecto mx-auto">
+                        <h4 class="text-xl font-semibold mb-3 font-playfair text-accent-gold">Investigacions HNDPro</h4>
+                        <p class="text-secondary-gray mb-4">Investagaciones de mercado.</p>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Botón de cierre para Proyectos -->
+            <div class="sticky-bottom-button-wrapper">
+                <button class="btn-elegant px-8 py-3 text-lg" onclick="cerrarTodosLosPaneles(false)">Cerrar Proyectos</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="/script.js">
+
+    </script>
+</body>
+</html>

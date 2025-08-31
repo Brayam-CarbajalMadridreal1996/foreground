@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tienda Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* --- CSS Variables --- */
+       :root {
+            /* Colores para Modo Claro (por defecto, se sobrescriben si modo-oscuro está activo) */
+            --color-body-background: #F0F2F5; /* Fondo del body en modo claro (gris muy suave) */
+            --color-container-background: #dfdfcf; /* Fondo del contenedor principal y del espacio entre tarjetas */
+            --color-cuerpo-principal-background: transparent; /* Transparente para que el fondo del contenedor padre se vea */
+            --color-text-primary: #333333; /* Texto oscuro para contraste */
+            --color-accent-gold: #D4AF37; /* Dorado para acento */
+            --color-text-secondary-dark: #666666; /* Gris más oscuro para textos secundarios */
+            --color-subtle-border-dark: #D1D1D1; /* Borde sutil claro */
+            --color-soft-shadow-dark: rgba(0, 0, 0, 0.1); /* Sombra suave para modo claro */
+            --color-primary: #3498db; /* Azul primario para enlaces y resaltados */
+            --color-secondary: #2ecc71; /* Verde secundario */
+            --color-tertiary: #f39c12; /* Naranja terciario */
+            --color-card-background-dark: #FFFFFF; /* Fondo de tarjeta claro (blanco puro) */
+            --color-hover-dark: #E0E0E0; /* Color de hover para elementos interactivos en modo claro */
+            --color-icon-background-dark: #F5F5F5; /* Fondo de iconos de acción en modo claro (más blanco puro) */
+            --color-action-card-border-dark: #E0E0E0; /* Borde para tarjetas de acción en modo claro */
+        
+            /* Colores de scrollbar para modo claro */
+            --scrollbar-thumb-color-dark: #BBBBBB;
+            --scrollbar-track-color-dark: #EEEEEE;
+
+            /* Variables de altura para la barra de información de la tienda */
+            --header-height-desktop: 80px;
+            --header-height-mobile: 60px;
+            --content-area-max-width: 60rem; /* 960px para el área central de contenido */
+        }
+
+        /* Variables para Modo Oscuro */
+        body.modo-oscuro {
+            --color-body-background: #1A1A1A; /* Fondo del body en modo oscuro */
+            --color-container-background: #252525; /* Fondo del contenedor principal */
+            --color-text-primary: #F8F8F8; /* Texto muy claro */
+            --color-accent-gold: #B8860B; /* Dorado como acento */
+            --color-text-secondary-dark: #BBBBBB; /* Gris más claro para textos secundarios */
+            --color-subtle-border-dark: #444444; /* Borde sutil oscuro */
+            --color-soft-shadow-dark: rgba(0, 0, 0, 0.4); /* Sombra más visible */
+            --color-card-background-dark: #2c2c2c; /* Fondo de tarjetas */
+            --color-hover-dark: #444444; /* Color de hover */
+            --color-icon-background-dark: #444444; /* Fondo de iconos */
+            --color-action-card-border-dark: #555555; /* Borde para tarjetas */
+
+            /* Colores de scrollbar para modo oscuro */
+            --scrollbar-thumb-color-dark: #666;
+            --scrollbar-track-color-dark: #333;
+        }
+
+        /* Asegura que HTML y BODY ocupen el 100% de la altura y no tengan scroll */
+        html, body {
+            height: 100%;
+            overflow: hidden; /* Elimina el scroll principal de la página */
+        }
+
+        /* Estilos generales del cuerpo y fuente */
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0.9375rem; /* 15px padding para el body */
+            background-color: var(--color-body-background);
+            color: var(--color-text-primary);
+            display: flex; /* Mantiene flexbox para centrar el contenedor */
+            justify-content: center;
+            align-items: flex-start; /* Alinea el contenedor al inicio del eje Y */
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave para el cambio de modo */
+        }
+
+        /* Contenedor principal de la tienda (el "marco" exterior) */
+        .contenedor-tienda {
+            display: flex;
+            flex-direction: column; /* Barra de encabezado arriba, cuerpo principal abajo */
+            gap: 0; /* ¡Importante! Eliminar el gap vertical aquí para que los elementos se peguen */
+            width: 95%; /* Ocupa el 95% del ancho */
+            max-width: 62.5rem; /* 1000px de ancho máximo para el marco general */
+            background-color: var(--color-container-background); /* Color de fondo del contenedor principal */
+            border-radius: 0.625rem; /* 10px - Redondeo de las esquinas del marco general */
+            box-shadow: 0 0.375rem 0.9375rem var(--color-soft-shadow-dark);
+            overflow: hidden; /* Importante para que el redondeo de los hijos se vea con el padre */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            height: calc(100% - 1.875rem); /* Ocupa el 100% de la altura del viewport menos el padding del body (15px * 2) */
+            margin-top: 0; /* Asegura que esté hasta arriba dentro del padding del body */
+        }
+
+        /* Contenedor para la barra azul del encabezado */
+        .store-header-area {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            flex-shrink: 0;
+            min-height: var(--header-height-mobile); /* Altura mínima adaptable */
+            box-sizing: border-box;
+            transition: background 0.3s ease;
+            width: 100%; /* Ocupa el 100% del contenedor-tienda en móvil */
+            display: flex; /* Para centrar el contenido interno */
+            justify-content: space-between; /* Espacio entre logo/título y botones */
+            align-items: center;
+            padding: 0.9375rem; /* 15px de padding en móvil */
+        }
+        body.modo-claro .store-header-area {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0); /* Degradado más claro en modo claro */
+        }
+        body.modo-oscuro .store-header-area {
+            background: linear-gradient(135deg, #0f4c75, #1d3557); /* Degradado más oscuro en modo oscuro */
+        }
+
+        .store-logo-img {
+            height: 40px; /* Tamaño del logo */
+            width: 40px; /* Tamaño del logo, igual que height para hacerlo redondo */
+            object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+            margin-right: 10px;
+            border-radius: 50%; /* Hace la imagen del logo redonda */
+            box-shadow: 0 0 0.5rem rgba(0,0,0,0.2); /* Pequeña sombra para el logo */
+            transition: border-radius 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .store-title {
+            color: white;
+            font-size: 1.5em;
+            font-weight: 800;
+            margin: 0;
+            flex-grow: 1; /* Permite que el título ocupe espacio */
+            text-align: left; /* Alinea el título a la izquierda */
+        }
+
+        /* Contenedor para los botones del header */
+        .header-buttons {
+            display: flex;
+            gap: 0.625rem; /* Espacio entre botones */
+        }
+
+        /* Botones del header (modo y cuenta) */
+        .boton-modo, .boton-accion-header {
+            background-color: var(--color-icon-background-dark);
+            color: var(--color-text-primary);
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem; /* 40px */
+            height: 2.5rem; /* 40px */
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0.125rem 0.3125rem var(--color-soft-shadow-dark);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .boton-modo:hover, .boton-accion-header:hover {
+            transform: scale(1.05);
+            background-color: var(--color-hover-dark);
+        }
+
+        /* Contenedor del cuerpo principal (menú lateral + área de contenido) */
+        .cuerpo-principal {
+            display: flex;
+            flex-direction: column; /* Apilado en móviles */
+            gap: 0.9375rem; /* 15px de espacio entre el aside y el área principal */
+            padding: 0.9375rem; /* 15px de padding alrededor de las columnas */
+            width: 100%; /* Por defecto, ocupa el 100% del contenedor-tienda en móvil */
+            box-sizing: border-box;
+            flex-grow: 1; /* Ocupa el espacio restante verticalmente */
+            overflow: hidden; /* Para que sus hijos puedan manejar su propio scroll */
+            background-color: transparent; /* Usa el color de fondo del contenedor padre */
+            border-radius: 0 0 0.5rem 0.5rem; /* Solo bordes inferiores redondeados para el marco general */
+            box-shadow: 0 0.1875rem 0.625rem var(--color-soft-shadow-dark); /* Sombra */
+            border: 0.0625rem solid var(--color-subtle-border-dark); /* Borde */
+            border-top: none; /* Eliminar el borde superior para que se fusione con la barra azul */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Columna de navegación (el aside) */
+        .columna-navegacion {
+            flex-shrink: 0;
+            background-color: var(--color-card-background-dark); /* Blanco en modo claro */
+            padding: 1.25rem; /* 20px */
+            border-radius: 0.5rem; /* 8px */
+            box-shadow: 0 0.1875rem 0.625rem var(--color-soft-shadow-dark);
+            border: 0.0625rem solid var(--color-action-card-border-dark);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.625rem; /* 10px */
+            min-height: 6.25rem; /* 100px */
+            overflow-y: auto; /* Scroll vertical */
+        }
+
+        /* Estilo de la barra de scroll para WebKit (Chrome, Safari, Edge) */
+        .columna-navegacion::-webkit-scrollbar,
+        .area-principal-contenido::-webkit-scrollbar,
+        .inbox-messages::-webkit-scrollbar { /* Updated to inbox-messages */
+            width: 0.5rem; /* 8px */
+            height: 0.5rem; /* 8px */
+        }
+
+        .columna-navegacion::-webkit-scrollbar-track,
+        .area-principal-contenido::-webkit-scrollbar-track,
+        .inbox-messages::-webkit-scrollbar-track { /* Updated to inbox-messages */
+            background: var(--scrollbar-track-color-dark);
+            border-radius: 0.625rem;
+        }
+
+        .columna-navegacion::-webkit-scrollbar-thumb,
+        .area-principal-contenido::-webkit-scrollbar-thumb,
+        .inbox-messages::-webkit-scrollbar-thumb { /* Updated to inbox-messages */
+            background-color: var(--scrollbar-thumb-color-dark);
+            border-radius: 0.625rem;
+            border: 0.125rem solid var(--scrollbar-track-color-dark);
+        }
+
+        .columna-navegacion::-webkit-scrollbar-thumb:hover,
+        .area-principal-contenido::-webkit-scrollbar-thumb:hover,
+        .inbox-messages::-webkit-scrollbar-thumb:hover { /* Updated to inbox-messages */
+            background-color: var(--color-primary);
+        }
+
+        /* Estilo de cada tarjeta de navegación */
+        .tarjeta-navegacion {
+            background-color: var(--color-card-background-dark); /* Blanco en modo claro */
+            padding: 1.25rem; /* 20px */
+            border-radius: 0.5rem; /* 8px */
+            box-shadow: 0 0.25rem 0.625rem var(--color-soft-shadow-dark);
+            border: 0.0625rem solid var(--color-action-card-border-dark);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 7.5rem; /* 120px */
+        }
+
+        /* Clase activa para la tarjeta seleccionada */
+        .tarjeta-navegacion.activa {
+            transform: translateY(-0.3125rem); /* Movimiento en hover */
+            box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--color-primary); /* Resaltar la tarjeta activa */
+        }
+
+        .tarjeta-navegacion:hover {
+            transform: translateY(-0.3125rem); /* Movimiento en hover */
+            box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contenedor del icono dentro de la tarjeta */
+        .tarjeta-navegacion .icono {
+            font-size: 3em; /* Tamaño de fuente del icono */
+            color: var(--color-primary);
+            margin-bottom: 0.625rem;
+            padding: 0.625rem; /* Padding interno */
+            background-color: var(--color-icon-background-dark);
+            border-radius: 0.75rem;
+            width: 6rem; /* 96px */
+            height: 6rem; /* 96px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Estilos para los títulos de las tarjetas */
+        .tarjeta-navegacion h3 {
+            margin: 0.625rem 0 0.3125rem 0;
+            font-size: 1.1em;
+            color: var(--color-text-primary);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        /* Área principal de contenido */
+        .area-principal-contenido {
+            flex-grow: 1; /* Ocupa el espacio restante */
+            background-color: var(--color-card-background-dark); /* Blanco en modo claro */
+            padding: 1.25rem; /* 20px */
+            border-radius: 0.5rem; /* 8px */
+            box-shadow: 0 0.1875rem 0.625rem var(--color-soft-shadow-dark);
+            border: 0.0625rem solid var(--color-subtle-border-dark);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: auto; /* Permite que el contenido determine la altura */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Alinea elementos al inicio */
+            overflow-y: auto; /* Scroll vertical */
+        }
+
+        /* Estilos para los contenidos dinámicos */
+        .contenido-seccion {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box;
+            gap: 1rem;
+            text-align: center; /* Centrar contenido por defecto */
+        }
+
+        /* Estilos para la sección de Mensajería (inbox) */
+        #messages-seccion {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            text-align: left; /* Alinea el texto a la izquierda en el chat */
+        }
+
+        #messages-seccion h2 {
+            margin-top: 0;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-subtle-border-dark);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: left; /* Alinea el título del chat a la izquierda */
+        }
+
+        .inbox-messages { /* Renamed from chat-messages */
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .inbox-message { /* Renamed from chat-message */
+            background-color: var(--color-hover-dark);
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            max-width: 80%;
+            word-wrap: break-word;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            align-self: flex-start; /* Always align to start for inbox messages */
+            color: var(--color-text-primary);
+        }
+
+        .inbox-message .sender {
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 0.25rem;
+            color: var(--color-primary); /* Highlight sender */
+        }
+
+        .inbox-message .content {
+            font-size: 0.95em;
+        }
+
+        .inbox-message .timestamp {
+            font-size: 0.75em;
+            color: var(--color-text-secondary-dark);
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        /* Removed chat-input-area styles */
+
+        /* Estilos responsivos */
+        @media (min-width: 48em) { /* 768px - Para escritorio */
+            .store-header-area {
+                min-height: var(--header-height-desktop); /* Altura en escritorio */
+                max-width: var(--content-area-max-width); /* Limita el ancho del área azul */
+                margin: 0 auto; /* Centra el área azul */
+                border-radius: 0.625rem 0.625rem 0 0; /* Bordes superiores redondeados */
+                box-shadow: 0 0.1875rem 0.625rem var(--color-soft-shadow-dark); /* Sombra */
+                border: 0.0625rem solid var(--color-subtle-border-dark); /* Borde */
+                border-bottom: none; /* Sin borde inferior para pegarse al cuerpo principal */
+            }
+
+            .cuerpo-principal {
+                flex-direction: row; /* Diseño en fila: aside a la izquierda, área principal a la derecha */
+                align-items: stretch; /* Estira los elementos hijos para que ocupen toda la altura disponible */
+                gap: 0.9375rem; /* 15px de espacio horizontal entre las columnas */
+                padding: 1.5625rem; /* 25px de padding alrededor de las columnas para escritorio */
+                max-width: var(--content-area-max-width); /* Limita el ancho del área principal */
+                margin: 0 auto; /* Centra el área principal */
+                border-radius: 0 0 0.5rem 0.5rem; /* Solo bordes inferiores redondeados */
+                border-top: none; /* Sin borde superior para pegarse a la barra azul */
+            }
+
+            .columna-navegacion {
+                width: 17.5rem; /* 280px de ancho fijo para el aside en escritorio */
+                height: auto; /* Permite que flexbox controle la altura */
+            }
+
+            .area-principal-contenido {
+                height: auto; /* Permite que flexbox controle la altura */
+            }
+        }
+
+        @media (max-width: 47.99em) { /* Máximo ancho para móvil (menos de 768px) */
+            body {
+                align-items: stretch; /* Estira el body para llenar la altura */
+            }
+
+            .contenedor-tienda {
+                gap: 0; /* Asegura que no haya gap en móvil */
+                height: calc(100% - 1.875rem); /* Altura adecuada para móvil */
+            }
+
+            .store-header-area {
+                border-radius: 0.625rem 0.625rem 0 0; /* Mantiene redondeo en móvil */
+                box-shadow: none; /* Sin sombra en móvil */
+                border: none; /* Sin borde en móvil */
+            }
+
+            /* Contenedor del cuerpo principal, ajustar padding para móvil */
+            .cuerpo-principal {
+                padding: 0; /* No padding aquí, los hijos manejarán su propio padding */
+                gap: 0; /* No gap aquí */
+                flex-grow: 1;
+                height: auto;
+                background-color: transparent; /* Permite que el dfdfcf del padre se vea */
+                box-shadow: none; /* Eliminar sombra extra */
+                border: none; /* Eliminar borde extra */
+            }
+
+            .columna-navegacion {
+                /* Esta será la barra de pestañas horizontal para móvil */
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto; /* Scroll horizontal para las pestañas */
+                -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+                justify-content: flex-start;
+                align-items: center;
+                padding: 0.625rem; /* 10px de padding dentro de la barra de pestañas */
+                gap: 0.5rem; /* 8px de espacio entre pestañas individuales */
+                width: 100%; /* Ancho completo */
+                height: 5.625rem; /* 90px de altura fija para la tira de pestañas */
+                flex-shrink: 0;
+                border-radius: 0; /* Sin redondeo en las esquinas */
+                border: none; /* Sin bordes */
+                box-shadow: inset 0 -0.125rem 0.3125rem var(--color-soft-shadow-dark); /* Sombra sutil en la parte inferior */
+                background-color: var(--color-card-background-dark); /* Fondo para la tira de pestañas */
+                grid-template-columns: unset; /* Sobreescribe grid para flexbox */
+            }
+
+            /* Ocultar barra de scroll para la tira de pestañas en móvil */
+            .columna-navegacion::-webkit-scrollbar {
+                height: 0px;
+            }
+
+            .tarjeta-navegacion {
+                flex-shrink: 0;
+                width: 5.625rem; /* 90px de ancho fijo para cada pestaña de solo icono */
+                height: 5rem; /* 80px de altura fija */
+                padding: 0; /* Sin padding en la tarjeta, el icono lo manejará */
+                border: none;
+                box-shadow: none;
+                background-color: transparent; /* Sin fondo para la tarjeta */
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: transform 0.3s ease, background-color 0.3s ease;
+                min-height: unset;
+            }
+            
+            /* Pestaña activa en móvil */
+            .tarjeta-navegacion.activa {
+                transform: none; /* Sin movimiento en hover para pestañas móviles */
+                border: none;
+            }
+
+            .tarjeta-navegacion:hover {
+                transform: none; /* Elimina translateY en hover para pestañas móviles */
+                background-color: transparent;
+            }
+
+            /* Ocultar elementos de texto en móvil */
+            .tarjeta-navegacion h3,
+            .tarjeta-navegacion p {
+                display: none;
+            }
+
+            /* Estilo para el contenedor del icono dentro de la pestaña */
+            .tarjeta-navegacion .icono {
+                font-size: 2.2em;
+                margin-bottom: 0;
+                padding: 0.625rem 0.9375rem; /* 10px 15px - Padding para forma de pastilla */
+                background-color: var(--color-icon-background-dark);
+                border-radius: 9999px; /* Forma de pastilla */
+                width: auto;
+                height: auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: var(--color-primary);
+            }
+            
+            /* Ícono de la pestaña activa en móvil */
+            .tarjeta-navegacion.activa .icono {
+                background-color: var(--color-primary); /* Fondo del ícono de la pestaña activa */
+                color: var(--color-card-background-dark); /* Color del ícono del ícono de la pestaña activa */
+            }
+
+            /* Área de contenido principal debajo de las pestañas en móvil */
+            .area-principal-contenido {
+                flex-grow: 1;
+                margin-top: 0.9375rem; /* 15px de espacio debajo de las pestañas */
+                border-radius: 0.5rem;
+                background-color: var(--color-card-background-dark); /* Fondo blanco */
+                box-shadow: 0 0.1875rem 0.625rem var(--color-soft-shadow-dark);
+                min-height: 12.5rem; /* 200px */
+            }
+        }
+
+        /* Modal specific styles (removed) */
+    </style>
+</head>
+<body>
+
+    <div id="app" class="contenedor-tienda">
+        <div class="store-header-area">
+            <img src="https://placehold.co/40x40/007bff/ffffff?text=LOGO" alt="Logo de la Tienda" class="store-logo-img">
+            <h1 class="store-title">Mi Tienda Online</h1>
+            <div class="header-buttons">
+                <button id="botonModo" class="boton-modo" @click="toggleModo">
+                    <i :class="modoClaro ? 'fas fa-sun' : 'fas fa-moon'"></i>
+                </button>
+                <button id="botonCuenta" class="boton-accion-header" @click="abrirCuenta">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="cuerpo-principal">
+            <div class="columna-navegacion">
+                <div 
+                    class="tarjeta-navegacion" 
+                    v-for="seccion in secciones" 
+                    :key="seccion.id" 
+                    @click="seleccionarSeccion(seccion.id)"
+                    :class="{ 'activa': seccionSeleccionada === seccion.id }"
+                >
+                    <div class="icono">
+                        <i :class="seccion.icono"></i>
+                    </div>
+                    <h3>{{ seccion.nombre }}</h3>
+                </div>
+            </div>
+
+            <div class="area-principal-contenido">
+                <div v-if="seccionSeleccionada === 'inbox'" class="contenido-seccion">
+                    <!-- Contenido de Bandeja de Entrada de Pedidos -->
+                    <p style="color: var(--color-text-secondary-dark); text-align: center;">
+                        Contenido de Bandeja de Entrada de Pedidos.
+                    </p>
+                </div>
+
+                <div v-if="seccionSeleccionada === 'shop'" class="contenido-seccion">
+                    <!-- Contenido de Tienda -->
+                    <p style="color: var(--color-text-secondary-dark); text-align: center;">
+                        Contenido de Tienda.
+                    </p>
+                </div>
+
+                <div v-if="seccionSeleccionada === 'offers'" class="contenido-seccion">
+                    <!-- Contenido de Ofertas -->
+                    <p style="color: var(--color-text-secondary-dark); text-align: center;">
+                        Contenido de Ofertas.
+                    </p>
+                </div>
+
+                <div v-if="seccionSeleccionada === 'discounts'" class="contenido-seccion">
+                    <!-- Contenido de Descuentos -->
+                    <p style="color: var(--color-text-secondary-dark); text-align: center;">
+                        Contenido de Descuentos.
+                    </p>
+                </div>
+
+                <div v-if="seccionSeleccionada === 'messages'" id="messages-seccion" class="contenido-seccion">
+                    <div class="inbox-messages">
+                        <div v-if="chatMessages.length === 0" style="text-align: center; color: var(--color-text-secondary-dark); padding: 1rem;">
+                            No hay formularios recibidos. Aquí aparecerán los mensajes de los formularios enviados desde el sitio web.
+                        </div>
+                        <div v-for="(message, index) in chatMessages" :key="index" class="inbox-message">
+                            <div class="sender">{{ message.sender }}</div>
+                            <div class="content">{{ message.content }}</div>
+                            <div class="timestamp">{{ message.timestamp }}</div>
+                        </div>
+                    </div>
+                    <!-- El área de entrada de chat ha sido eliminada -->
+                </div>
+                
+                <div v-if="seccionSeleccionada === null" class="contenido-seccion">
+                    <p style="color: var(--color-text-secondary-dark); text-align: center;">
+                        Selecciona una opción del menú para empezar.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para Agregar Producto/Oferta (removed) -->
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+    <script>
+        // Script para aplicar el tema guardado en localStorage inmediatamente
+        (function() {
+            const savedMode = localStorage.getItem('modo');
+            if (savedMode === null || savedMode === 'claro') {
+                document.body.classList.add('modo-claro');
+                document.body.classList.remove('modo-oscuro');
+            } else {
+                document.body.classList.add('modo-oscuro');
+                document.body.classList.remove('modo-claro');
+            }
+        })();
+
+        new Vue({
+            el: '#app',
+            data: {
+                secciones: [
+                    { id: 'inbox', nombre: 'Bandeja de Entrada', icono: 'fas fa-inbox' },
+                    { id: 'shop', nombre: 'Tienda', icono: 'fas fa-store' },
+                    { id: 'offers', nombre: 'Ofertas', icono: 'fas fa-tags' },
+                    { id: 'discounts', nombre: 'Descuentos', icono: 'fas fa-percent' },
+                    { id: 'messages', nombre: 'Mensajería', icono: 'fas fa-comments' }
+                ],
+                seccionSeleccionada: 'shop',
+                modoClaro: true,
+                chatMessages: [], // Ahora representará los mensajes de formularios entrantes
+                // newChatMessage: '', // Eliminado
+            },
+            computed: {
+                // Propiedades computadas relacionadas con productos y modales eliminadas
+            },
+            methods: {
+                seleccionarSeccion(seccionId) {
+                    this.seccionSeleccionada = seccionId;
+                },
+                toggleModo() {
+                    this.modoClaro = !this.modoClaro;
+                    const body = document.body;
+                    if (this.modoClaro) {
+                        body.classList.add('modo-claro');
+                        body.classList.remove('modo-oscuro');
+                        localStorage.setItem('modo', 'claro');
+                    } else {
+                        body.classList.add('modo-oscuro');
+                        body.classList.remove('modo-claro');
+                        localStorage.setItem('modo', 'oscuro');
+                    }
+                },
+                abrirCuenta() {
+                    alert("Funcionalidad de gestión de cuenta de usuario (futura implementación).");
+                },
+                inicializarModo() {
+                    const modoGuardado = localStorage.getItem('modo');
+                    this.modoClaro = (modoGuardado === null || modoGuardado === 'claro');
+                },
+                // sendChatMessage() { } // Eliminado
+                // Métodos relacionados con productos y modales eliminados
+            },
+            mounted() {
+                this.inicializarModo();
+            }
+        });
+    </script>
+</body>
+</html>

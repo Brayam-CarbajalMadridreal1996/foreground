@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForeGround - Juegos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* Definición de variables CSS para colores y sombras, consistente con tu index.html */
+        :root {
+            --color-bg-light: #1A1A1A; /* Fondo muy oscuro, casi negro */
+            --color-text-dark: #F8F8F8; /* Texto muy claro para contraste */
+            --color-accent-gold: #B8860B; /* Dorado como acento elegante */
+            --color-secondary-gray: #BBBBBB; /* Gris más claro para textos secundarios en fondo oscuro */
+            --color-border-subtle: #444444; /* Borde sutil oscuro */
+            --color-shadow-soft: rgba(0, 0, 0, 0.4); /* Sombra más visible en fondo oscuro */
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Alinea el contenido al principio (arriba) */
+            padding-top: 7rem; /* Espacio para el encabezado fijo, aumentado para el nuevo estilo */
+            overflow-x: hidden;
+        }
+
+        /* Estilos del encabezado de juegos, replicando el estilo de index.html */
+        .games-header { /* Renombrado de 'header' a 'games-header' para evitar conflictos y ser específico */
+            position: fixed; /* Encabezado fijo en la parte superior */
+            top: 1rem; /* top-4 */
+            left: 0; /* Asegura el centrado con margin auto */
+            right: 0; /* Asegura el centrado con margin auto */
+            margin: 0 auto; /* Centra el encabezado horizontalmente */
+            max-width: 800px; /* Ancho máximo para que no sea demasiado ancho */
+            width: 90%; /* Ancho responsivo */
+            background-color: #2a2a2a; /* Fondo oscuro del encabezado */
+            padding: 1rem 1.5rem; /* Padding para el encabezado, p-4 */
+            box-shadow: 0 4px 10px var(--color-shadow-soft);
+            /* Modificación para border-radius: solo en la parte inferior */
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0.75rem; /* Esquinas más redondeadas en la parte inferior */
+            border-bottom-right-radius: 0.75rem; /* Esquinas más redondeadas en la parte inferior */
+            border: 1px solid var(--color-accent-gold); /* Borde para la animación */
+            z-index: 100; /* Asegura que esté por encima de otros elementos */
+            display: flex;
+            justify-content: flex-start; /* Alinea el botón a la izquierda */
+            align-items: center;
+            animation: flashing-border 2s infinite alternate; /* Animación de borde parpadeante */
+            box-sizing: border-box; /* Incluir padding y borde en el ancho/alto */
+        }
+
+        /* Animación del borde parpadeante (copiada de index.html) */
+        @keyframes flashing-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.7);
+                border-color: rgba(184, 134, 11, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 15px 5px rgba(184, 134, 11, 1);
+                border-color: rgba(184, 134, 11, 1);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.7);
+                border-color: rgba(184, 134, 11, 0.5);
+            }
+        }
+
+
+        .btn-elegant {
+            background-color: #333333; /* Fondo oscuro para el botón */
+            border: 1px solid var(--color-accent-gold);
+            color: var(--color-accent-gold);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px var(--color-shadow-soft);
+            font-family: 'VT323', monospace;
+            font-size: 1.1rem;
+            text-decoration: none; /* Quita el subrayado del enlace */
+            display: inline-flex; /* Permite que el padding y el tamaño funcionen bien */
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-elegant:hover {
+            background-color: var(--color-accent-gold);
+            color: var(--color-bg-light); /* Texto oscuro sobre dorado en hover */
+            box-shadow: 0 4px 10px var(--color-shadow-soft);
+            transform: translateY(-1px);
+        }
+
+        /* Contenedor principal de los juegos */
+        .games-section {
+            display: flex;
+            flex-wrap: wrap; /* Permite que los elementos se envuelvan */
+            justify-content: center; /* Centra los juegos horizontalmente */
+            gap: 40px; /* Espacio entre diferentes juegos si se añaden más */
+            padding: 20px;
+            width: 100%;
+            max-width: 900px; /* Ancho máximo para la sección de juegos */
+            margin-top: 2rem; /* Margen para separar del mensaje de bienvenida */
+        }
+
+        /* Estilos específicos para el juego de Tres en Raya y Piedra, Papel o Tijeras */
+        .tic-tac-toe-game, .rps-game {
+            background-color: #2e3a59; /* Fondo similar al contenedor del Tetris */
+            border: 4px solid var(--color-border-subtle);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            /* Modificado: Aumentar max-width para que sean más anchos en PC */
+            width: calc(50% - 20px); /* Intentar ocupar la mitad del espacio menos la mitad del gap */
+            min-width: 300px; /* Evitar que se hagan demasiado pequeños antes de envolver */
+            max-width: 440px; /* Limite de ancho máximo para el juego (aumentado de 400px) */
+        }
+
+        .tic-tac-toe-game h2, .rps-game h2 {
+            font-size: 2.5rem; /* Tamaño de título del juego */
+            color: var(--color-accent-gold);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        #ticTacToeCanvas {
+            background-color: #0d0d1e; /* Fondo del tablero */
+            border: 2px solid var(--color-accent-gold);
+            border-radius: 5px;
+            display: block;
+            cursor: pointer;
+            box-shadow: inset 0 0 10px rgba(184, 134, 11, 0.3);
+        }
+
+        .game-status {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-text-dark);
+            text-align: center;
+            min-height: 1.8em; /* Espacio reservado para el mensaje */
+        }
+
+        .game-status span {
+            color: var(--color-accent-gold); /* Color para mensajes importantes */
+        }
+
+        .game-controls button {
+            background-color: var(--color-accent-gold);
+            color: var(--color-bg-light);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.25rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px var(--color-shadow-soft);
+            font-family: 'VT323', monospace;
+        }
+
+        .game-controls button:hover {
+            background-color: #A0780A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--color-shadow-soft);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 767px) {
+            .games-header {
+                padding: 0.75rem 1rem;
+                top: 0.5rem; /* Ajuste para móviles */
+            }
+            .btn-elegant {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            body {
+                padding-top: 5rem; /* Ajusta el padding superior para el header móvil */
+            }
+            .games-section {
+                flex-direction: column; /* Apila los juegos verticalmente en móviles */
+                padding: 10px;
+                gap: 30px;
+            }
+            .tic-tac-toe-game, .rps-game {
+                padding: 15px;
+                max-width: 320px; /* Más pequeño en móviles */
+                width: 100%; /* Ocupa todo el ancho disponible en móviles */
+            }
+            .tic-tac-toe-game h2, .rps-game h2 {
+                font-size: 2rem;
+            }
+            #ticTacToeCanvas {
+                width: 270px; /* Ajusta el tamaño del canvas en móviles */
+                height: 270px;
+            }
+            .game-status, .choices-display, .game-result, .score-display {
+                font-size: 1.2rem;
+            }
+            .game-controls button, .btn-rps {
+                padding: 0.7rem 1.3rem;
+                font-size: 1rem;
+            }
+            .player-choices {
+                flex-direction: column; /* Apilar botones RPS en móviles */
+                gap: 10px;
+                width: 100%;
+            }
+            .btn-rps {
+                width: 100%; /* Botones de ancho completo en móviles */
+            }
+        }
+
+        /* Estilos para el juego de Piedra, Papel o Tijeras */
+        .rps-game .choices-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-text-dark);
+            text-align: center;
+        }
+
+        .rps-game .choices-display span {
+            color: var(--color-accent-gold);
+        }
+
+        .rps-game .game-result {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-text-dark);
+            text-align: center;
+            min-height: 2.2em; /* Espacio para el resultado */
+            line-height: 1.2;
+        }
+        
+        .rps-game .score-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--color-secondary-gray);
+            text-align: center;
+        }
+
+        .rps-game .score-display span {
+            color: var(--color-text-dark);
+        }
+
+        .rps-game .player-choices {
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* Espacio entre los botones de elección */
+            flex-wrap: wrap; /* Permitir que los botones se envuelvan */
+        }
+
+        .rps-game .btn-rps {
+            background-color: #555555; /* Fondo más oscuro para los botones RPS */
+            border: 1px solid var(--color-accent-gold);
+            color: var(--color-text-dark);
+            padding: 0.75rem 1.2rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px var(--color-shadow-soft);
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            cursor: pointer;
+            flex-grow: 1; /* Permite que los botones crezcan en flexbox */
+            max-width: 120px; /* Ancho máximo para los botones en escritorio */
+        }
+
+        .rps-game .btn-rps:hover {
+            background-color: var(--color-accent-gold);
+            color: var(--color-bg-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--color-shadow-soft);
+        }
+    </style>
+</head>
+<body>
+    <header class="games-header">
+        <a href="index.html" class="btn-elegant">
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 15l-3-3m0 0l3-3m-3 3h8m-7 1V4a2 2 0 00-2-2H4a2 2 0 00-2 2v16a2 2 0 002 2h4a2 2 0 002-2v-7"></path>
+            </svg>
+            Volver
+        </a>
+    </header>
+
+    <main class="flex flex-col items-center justify-center flex-grow p-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-accent-gold mb-6 mt-8">¡Bienvenido a la Sección de Juegos!</h1>
+        <p class="text-lg md:text-xl text-secondary-gray">Aquí es donde tus aventuras de píxeles comienzan.</p>
+        <p class="mt-4 text-md text-gray-500">
+            (Pronto encontrarás más increíbles juegos aquí.)
+        </p>
+
+        <!-- SECCIÓN DE LOS JUEGOS, ahora uno al lado del otro en pantallas grandes -->
+        <section class="games-section">
+            <div class="tic-tac-toe-game">
+                <h2>Tres en Raya</h2>
+                <canvas id="ticTacToeCanvas"></canvas>
+                <p class="game-status" id="gameStatusTTT">Turno: <span>X</span></p>
+                <div class="game-controls">
+                    <button id="resetButtonTTT">Reiniciar Juego</button>
+                </div>
+            </div>
+
+            <div class="rps-game">
+                <h2>Piedra, Papel o Tijeras</h2>
+                <div class="choices-display flex justify-center gap-8 mb-4">
+                    <p>Tu elección: <span id="playerChoice" class="text-accent-gold">?</span></p>
+                    <p>IA elige: <span id="computerChoice" class="text-accent-gold">?</span></p>
+                </div>
+                <p class="game-result text-2xl font-bold mb-4" id="gameResult">¡Elige tu arma!</p>
+                <div class="score-display text-lg mb-6">
+                    Puntuación: Tú <span id="playerScore">0</span> - IA <span id="computerScore">0</span>
+                </div>
+                <div class="player-choices flex justify-center gap-4">
+                    <button id="rockBtn" class="btn-rps">Piedra</button>
+                    <button id="paperBtn" class="btn-rps">Papel</button>
+                    <button id="scissorsBtn" class="btn-rps">Tijeras</button>
+                </div>
+                <button id="resetRPSButton" class="btn-elegant mt-4">Reiniciar RPS</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Lógica del Juego de Tres en Raya ---
+        const canvasTTT = document.getElementById('ticTacToeCanvas');
+        const ctxTTT = canvasTTT.getContext('2d');
+        const gameStatusTTT = document.getElementById('gameStatusTTT');
+        const resetButtonTTT = document.getElementById('resetButtonTTT');
+
+        const BOARD_SIZE_TTT = 3;
+        const CELL_SIZE_TTT = 100; // Cell size in pixels
+        canvasTTT.width = BOARD_SIZE_TTT * CELL_SIZE_TTT;
+        canvasTTT.height = BOARD_SIZE_TTT * CELL_SIZE_TTT;
+
+        let boardTTT = []; // Board representation: '', 'X', 'O'
+        let currentPlayerTTT = 'X'; // Human player is 'X', AI is 'O'
+        let gameOverTTT = false;
+
+        // Game element colors
+        const BOARD_LINE_COLOR = '#BBBBBB'; // Secondary gray
+        const X_COLOR = '#B8860B'; // Gold
+        const O_COLOR = '#F8F8F8'; // White
+
+        // Initializes the Tic-Tac-Toe board
+        function initializeBoardTTT() {
+            boardTTT = Array(BOARD_SIZE_TTT).fill(null).map(() => Array(BOARD_SIZE_TTT).fill(''));
+            currentPlayerTTT = 'X';
+            gameOverTTT = false;
+            gameStatusTTT.innerHTML = `Turno: <span>${currentPlayerTTT}</span>`;
+            drawBoardTTT();
+        }
+
+        // Draws the Tic-Tac-Toe board, lines, and 'X' and 'O' marks
+        function drawBoardTTT() {
+            ctxTTT.clearRect(0, 0, canvasTTT.width, canvasTTT.height);
+
+            // Draw board lines
+            ctxTTT.strokeStyle = BOARD_LINE_COLOR;
+            ctxTTT.lineWidth = 4;
+            for (let i = 1; i < BOARD_SIZE_TTT; i++) {
+                ctxTTT.beginPath();
+                ctxTTT.moveTo(i * CELL_SIZE_TTT, 0);
+                ctxTTT.lineTo(i * CELL_SIZE_TTT, canvasTTT.height);
+                ctxTTT.stroke();
+
+                ctxTTT.beginPath();
+                ctxTTT.moveTo(0, i * CELL_SIZE_TTT);
+                ctxTTT.lineTo(canvasTTT.width, i * CELL_SIZE_TTT);
+                ctxTTT.stroke();
+            }
+
+            // Draw X and O marks
+            boardTTT.forEach((row, r) => {
+                row.forEach((cell, c) => {
+                    const x = c * CELL_SIZE_TTT + CELL_SIZE_TTT / 2;
+                    const y = r * CELL_SIZE_TTT + CELL_SIZE_TTT / 2;
+                    const offset = CELL_SIZE_TTT / 4; // Adjustment for mark size
+
+                    ctxTTT.font = `${CELL_SIZE_TTT * 0.7}px 'VT323', monospace`;
+                    ctxTTT.textAlign = 'center';
+                    ctxTTT.textBaseline = 'middle';
+
+                    if (cell === 'X') {
+                        ctxTTT.strokeStyle = X_COLOR;
+                        ctxTTT.lineWidth = 8; // Thicker for marks
+                        ctxTTT.beginPath();
+                        ctxTTT.moveTo(x - offset, y - offset);
+                        ctxTTT.lineTo(x + offset, y + offset);
+                        ctxTTT.stroke();
+                        ctxTTT.beginPath();
+                        ctxTTT.moveTo(x + offset, y - offset);
+                        ctxTTT.lineTo(x - offset, y + offset);
+                        ctxTTT.stroke();
+                    } else if (cell === 'O') {
+                        ctxTTT.strokeStyle = O_COLOR;
+                        ctxTTT.lineWidth = 8;
+                        ctxTTT.beginPath();
+                        ctxTTT.arc(x, y, offset, 0, Math.PI * 2);
+                        ctxTTT.stroke();
+                    }
+                });
+            });
+        }
+
+        // Checks for a winner in Tic-Tac-Toe
+        function checkWinnerTTT(board) {
+            const lines = [
+                // Rows
+                [[0, 0], [0, 1], [0, 2]],
+                [[1, 0], [1, 1], [1, 2]],
+                [[2, 0], [2, 1], [2, 2]],
+                // Columns
+                [[0, 0], [1, 0], [2, 0]],
+                [[0, 1], [1, 1], [2, 1]],
+                [[0, 2], [1, 2], [2, 2]],
+                // Diagonals
+                [[0, 0], [1, 1], [2, 2]],
+                [[0, 2], [1, 1], [2, 0]]
+            ];
+
+            for (let i = 0; i < lines.length; i++) {
+                const [a, b, c] = lines[i];
+                if (board[a[0]][a[1]] !== '' &&
+                    board[a[0]][a[1]] === board[b[0]][b[1]] &&
+                    board[a[0]][a[1]] === board[c[0]][c[1]]) {
+                    return board[a[0]][a[1]]; // Returns the winner ('X' or 'O')
+                }
+            }
+            return null; // No winner
+        }
+
+        // Checks if the Tic-Tac-Toe board is full (draw)
+        function isBoardFullTTT(board) {
+            return board.every(row => row.every(cell => cell !== ''));
+        }
+
+        // --- AI Logic (Minimax) for Tic-Tac-Toe ---
+        function findBestMoveTTT(currentBoard) {
+            let bestVal = -Infinity; // AI is the maximizer ('O')
+            let bestMove = { row: -1, col: -1 };
+
+            for (let i = 0; i < BOARD_SIZE_TTT; i++) {
+                for (let j = 0; j < BOARD_SIZE_TTT; j++) {
+                    if (currentBoard[i][j] === '') {
+                        currentBoard[i][j] = 'O'; // Make the move
+                        let moveVal = minimaxTTT(currentBoard, 0, false); // Evaluate the board
+                        currentBoard[i][j] = ''; // Undo the move
+
+                        if (moveVal > bestVal) {
+                            bestMove.row = i;
+                            bestMove.col = j;
+                            bestVal = moveVal;
+                        }
+                    }
+                }
+            }
+            return bestMove;
+        }
+
+        function minimaxTTT(board, depth, isMaximizingPlayer) {
+            let winner = checkWinnerTTT(board);
+
+            // Base cases
+            if (winner === 'O') return 10 - depth; // AI wins
+            if (winner === 'X') return -10 + depth; // Human player wins
+            if (isBoardFullTTT(board)) return 0; // Draw
+
+            if (isMaximizingPlayer) { // AI's turn ('O')
+                let best = -Infinity;
+                for (let i = 0; i < BOARD_SIZE_TTT; i++) {
+                    for (let j = 0; j < BOARD_SIZE_TTT; j++) {
+                        if (board[i][j] === '') {
+                            board[i][j] = 'O';
+                            best = Math.max(best, minimaxTTT(board, depth + 1, false));
+                            board[i][j] = ''; // Undo
+                        }
+                    }
+                }
+                return best;
+            } else { // Human Player's turn ('X')
+                let best = Infinity;
+                for (let i = 0; i < BOARD_SIZE_TTT; i++) {
+                    for (let j = 0; j < BOARD_SIZE_TTT; j++) {
+                        if (board[i][j] === '') {
+                            board[i][j] = 'X';
+                            best = Math.min(best, minimaxTTT(board, depth + 1, true));
+                            board[i][j] = ''; // Undo
+                        }
+                    }
+                }
+                return best;
+            }
+        }
+
+        // Handles player's move in Tic-Tac-Toe
+        function handlePlayerMoveTTT(event) {
+            if (gameOverTTT || currentPlayerTTT === 'O') return; // Do nothing if game is over or it's AI's turn
+
+            const rect = canvasTTT.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const col = Math.floor(x / CELL_SIZE_TTT);
+            const row = Math.floor(y / CELL_SIZE_TTT);
+
+            if (boardTTT[row][col] === '') {
+                boardTTT[row][col] = currentPlayerTTT;
+                drawBoardTTT();
+                
+                let winner = checkWinnerTTT(boardTTT);
+                if (winner) {
+                    gameStatusTTT.innerHTML = `Ganador: <span>${winner}</span>`;
+                    gameOverTTT = true;
+                } else if (isBoardFullTTT(boardTTT)) {
+                    gameStatusTTT.innerHTML = '¡Empate!';
+                    gameOverTTT = true;
+                } else {
+                    currentPlayerTTT = 'O'; // Switch to AI
+                    gameStatusTTT.innerHTML = `Turno: <span>${currentPlayerTTT}</span>`;
+                    setTimeout(handleAIMoveTTT, 500); // Small pause before AI's move
+                }
+            }
+        }
+
+        // Handles AI's move in Tic-Tac-Toe
+        function handleAIMoveTTT() {
+            if (gameOverTTT) return;
+
+            let bestMove = findBestMoveTTT(boardTTT);
+
+            if (bestMove.row !== -1 && boardTTT[bestMove.row][bestMove.col] === '') {
+                boardTTT[bestMove.row][bestMove.col] = 'O';
+                drawBoardTTT();
+
+                let winner = checkWinnerTTT(boardTTT);
+                if (winner) {
+                    gameStatusTTT.innerHTML = `Ganador: <span>${winner}</span>`;
+                    gameOverTTT = true;
+                } else if (isBoardFullTTT(boardTTT)) {
+                    gameStatusTTT.innerHTML = '¡Empate!';
+                    gameOverTTT = true;
+                } else {
+                    currentPlayerTTT = 'X'; // Switch back to human player
+                    gameStatusTTT.innerHTML = `Turno: <span>${currentPlayerTTT}</span>`;
+                }
+            }
+        }
+
+        // Event Listeners for Tic-Tac-Toe
+        canvasTTT.addEventListener('click', handlePlayerMoveTTT);
+        resetButtonTTT.addEventListener('click', initializeBoardTTT);
+
+
+        // --- Lógica del Juego de Piedra, Papel o Tijeras ---
+        const playerChoiceDisplay = document.getElementById('playerChoice');
+        const computerChoiceDisplay = document.getElementById('computerChoice');
+        const gameResultDisplay = document.getElementById('gameResult');
+        const playerScoreDisplay = document.getElementById('playerScore');
+        const computerScoreDisplay = document.getElementById('computerScore');
+
+        const rockBtn = document.getElementById('rockBtn');
+        const paperBtn = document.getElementById('paperBtn');
+        const scissorsBtn = document.getElementById('scissorsBtn');
+        const resetRPSButton = document.getElementById('resetRPSButton');
+
+        const choicesRPS = ['Piedra', 'Papel', 'Tijeras'];
+        let playerScoreRPS = 0;
+        let computerScoreRPS = 0;
+
+        // Function to get computer's random choice
+        function getComputerChoiceRPS() {
+            const randomIndex = Math.floor(Math.random() * choicesRPS.length);
+            return choicesRPS[randomIndex];
+        }
+
+        // Function to determine the winner of a round
+        function determineWinnerRPS(playerSelection, computerSelection) {
+            if (playerSelection === computerSelection) {
+                return '¡Es un Empate!';
+            } else if (
+                (playerSelection === 'Piedra' && computerSelection === 'Tijeras') ||
+                (playerSelection === 'Papel' && computerSelection === 'Piedra') ||
+                (playerSelection === 'Tijeras' && computerSelection === 'Papel')
+            ) {
+                playerScoreRPS++;
+                return '¡Ganaste esta ronda!';
+            } else {
+                computerScoreRPS++;
+                return '¡La IA ganó esta ronda!';
+            }
+        }
+
+        // Function to play a round of RPS
+        function playRoundRPS(playerSelection) {
+            const computerSelection = getComputerChoiceRPS();
+
+            playerChoiceDisplay.textContent = playerSelection;
+            computerChoiceDisplay.textContent = computerSelection;
+
+            const result = determineWinnerRPS(playerSelection, computerSelection);
+            gameResultDisplay.textContent = result;
+
+            updateRPSScore();
+        }
+
+        // Function to update RPS score display
+        function updateRPSScore() {
+            playerScoreDisplay.textContent = playerScoreRPS;
+            computerScoreDisplay.textContent = computerScoreRPS;
+        }
+
+        // Function to reset RPS game
+        function resetRPSGame() {
+            playerScoreRPS = 0;
+            computerScoreRPS = 0;
+            updateRPSScore();
+            playerChoiceDisplay.textContent = '?';
+            computerChoiceDisplay.textContent = '?';
+            gameResultDisplay.textContent = '¡Elige tu arma!';
+        }
+
+        // Event Listeners for RPS buttons
+        rockBtn.addEventListener('click', () => playRoundRPS('Piedra'));
+        paperBtn.addEventListener('click', () => playRoundRPS('Papel'));
+        scissorsBtn.addEventListener('click', () => playRoundRPS('Tijeras'));
+        resetRPSButton.addEventListener('click', resetRPSGame);
+
+        // Initial setup for games when the window loads
+        window.onload = function() {
+            initializeBoardTTT(); // Initialize Tic-Tac-Toe
+            resetRPSGame(); // Initialize Rock Paper Scissors
+        };
+    </script>
+</body>
+</html>
